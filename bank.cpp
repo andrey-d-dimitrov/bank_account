@@ -43,6 +43,19 @@ void applyInterest(){
 
 };
 
+class CheckingAccount : public Account{
+public:
+    bool transfer(Account& other,double amount){
+        if(withdraw(amount)){
+            other.deposit(amount);
+            return true;
+        }
+
+        return false;
+    }
+
+};
+
 int main(){
 //test deposit
 // Account acc1;
@@ -66,7 +79,16 @@ int main(){
 // s1.applyInterest();
 // cout << s1.get_balance() << endl;
 
+//test4 Checking Account
+// SavingsAccount s1;
+// CheckingAccount c1;
 
+// c1.deposit(1000);
+
+// c1.transfer(s1, 300);
+
+// cout << c1.get_balance() << endl;
+// cout << s1.get_balance() << endl;
 
 
 
