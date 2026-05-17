@@ -1,10 +1,18 @@
 #include<iostream>
 using namespace std;
 class Account{
-private:
+protected:
     double balance=0;
 
 public:
+
+    Account(){
+        balance=0;
+    }
+
+    Account(int balance){
+    this->balance=balance;
+    };
 
     void deposit(double amount){
         balance = balance + amount;
@@ -23,6 +31,17 @@ public:
     }
 };
 
+class SavingsAccount : public Account{
+private:
+    double interestRate = 0.05;
+
+public:
+
+void applyInterest(){
+    balance = balance + (balance*interestRate);
+}
+
+};
 
 int main(){
 //test deposit
@@ -40,6 +59,12 @@ int main(){
 //     cout << "Not enough money\n";
 // }
 
+//test3 savings account
+// SavingsAccount s1;
+// s1.deposit(1000);
+// cout << s1.get_balance() << endl;
+// s1.applyInterest();
+// cout << s1.get_balance() << endl;
 
 
 
