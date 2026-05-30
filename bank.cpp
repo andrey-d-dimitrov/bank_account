@@ -29,6 +29,8 @@ public:
         balance = balance - amount;
         return true;
     }
+
+    virtual void printType()=0;
 };
 
 class SavingsAccount : public Account{
