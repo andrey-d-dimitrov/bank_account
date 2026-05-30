@@ -15,11 +15,18 @@ private:
     int id;
     TransactionType type;
     double amount;
+    Account* source;
+    Account* destination;
 
 public:
-    Transaction(double amount,TransactionType type):amount(amount),type(type),id(id_counter_t){
-        id_counter_t++;
-    }
+    Transaction(double amount, TransactionType type,
+           Account* source = nullptr,
+           Account* destination = nullptr)
+: amount(amount), type(type), id(id_counter_t),
+  source(source), destination(destination)
+{
+    id_counter_t++;
+}
 
     void print(){
         cout<<"ID:"<<id<<endl;
@@ -45,6 +52,8 @@ class Account{
 protected:
     double balance=0;
     vector<Transaction> history;
+    string accountNumber;
+    Client* owner;
 public:
 
     Account(){
@@ -54,6 +63,12 @@ public:
     Account(double balance){
     this->balance=balance;
     };
+
+    Account(string accNum, Client* owner){
+    this->accountNumber = accNum;
+    this->owner = owner;
+    balance = 0;
+    }
 
     void deposit(double amount){
         balance = balance + amount;
