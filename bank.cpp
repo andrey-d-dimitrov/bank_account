@@ -1,4 +1,5 @@
 #include<iostream>
+#include<vector>
 using namespace std;
 
 int id_counter_c=0;
@@ -9,11 +10,41 @@ enum TransactionType{
     Withdraw,
     Transfer
 };
+class Transaction{
+private:
+    int id;
+    TransactionType type;
+    double amount;
+
+public:
+    Transaction(double amount,TransactionType type):amount(amount),type(type),id(id_counter_t){
+        id_counter_t++;
+    }
+
+    void print(){
+        cout<<"ID:"<<id<<endl;
+        cout<<"Type:";
+        switch(type){
+            case Deposit:
+                cout<<"Deposit";
+                break;
+            case Withdraw:
+                cout<<"Withdraw";
+                break;
+            case Transfer:
+                cout<<"Transfer";
+                break;
+        }
+        cout<<endl;
+        cout<<"Amount:"<<amount<<endl;
+    }
+};
+
 
 class Account{
 protected:
     double balance=0;
-
+    vector<Transaction> history;
 public:
 
     Account(){
@@ -26,18 +57,28 @@ public:
 
     void deposit(double amount){
         balance = balance + amount;
+        history.push_back(Transaction(amount,Deposit));
     }
 
-    double get_balance(){
-        return balance;
-    }
+
 
     bool withdraw(double amount){
         if(amount > balance){
             return false;
         }
         balance = balance - amount;
+        history.push_back(Transaction(amount,Withdraw));
         return true;
+    }
+
+    double get_balance(){
+        return balance;
+    }
+
+    void printHistory(){
+        for(Transaction t:history){
+            t.print();
+        }
     }
 
     virtual void printType()=0;
@@ -102,35 +143,6 @@ public:
     }
 };
 
-class Transaction{
-private:
-    int id;
-    TransactionType type;
-    double amount;
-
-public:
-    Transaction(double amount,TransactionType type):amount(amount),type(type),id(id_counter_t){
-        id_counter_t++;
-    }
-
-    void print(){
-        cout<<"ID:"<<id<<endl;
-        cout<<"Type:";
-        switch(type){
-            case Deposit:
-                cout<<"Deposit";
-                break;
-            case Withdraw:
-                cout<<"Withdraw";
-                break;
-            case Transfer:
-                cout<<"Transfer";
-                break;
-        }
-        cout<<endl;
-        cout<<"Amount:"<<amount<<endl;
-    }
-};
 
 int main(){
 //test deposit
@@ -171,11 +183,20 @@ int main(){
 // cout<<c1.get_email()<<endl;
 // cout<<c1.get_name()<<endl;
 
-Transaction t1(100, Deposit);
-t1.print();
+//test6 Transaction
+// Transaction t1(100, Deposit);
+// t1.print();
 
-Transaction t2(50, Withdraw);
-t2.print();
+// Transaction t2(50, Withdraw);
+// t2.print();
+
+SavingsAccount s;
+
+s.deposit(100);
+s.withdraw(30);
+s.deposit(50);
+
+s.printHistory();
 
     return 0;
 }
