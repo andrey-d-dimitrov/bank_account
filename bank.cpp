@@ -1,6 +1,10 @@
 #include<iostream>
 #include<vector>
+#include<string>
 using namespace std;
+class Client;
+class Account;
+class Transaction;
 
 int id_counter_c=0;
 int id_counter_t=0;
@@ -10,6 +14,7 @@ enum TransactionType{
     Withdraw,
     Transfer
 };
+
 class Transaction{
 private:
     int id;
@@ -105,6 +110,10 @@ private:
 
 public:
 
+SavingsAccount(string accNum, Client* owner)
+    : Account(accNum, owner)
+{
+}
     void applyInterest(){
         balance = balance + (balance*interestRate);
     }
@@ -116,6 +125,11 @@ public:
 
 class CheckingAccount : public Account{
 public:
+    CheckingAccount(string accNum, Client* owner)
+    : Account(accNum, owner)
+{
+}
+
     bool transfer(Account& other,double amount){
         if(withdraw(amount)){
             other.deposit(amount);
@@ -133,11 +147,14 @@ public:
 
 };
 
+
+
 class Client{
 private:
     int id;
     string name;
     string email;
+    vector<Account*> accounts;
 public:
     Client():id(id_counter_c),name(""),email("")
     {id_counter_c++;}
@@ -156,8 +173,32 @@ public:
     int get_id(){
         return id;
     }
+
+    void addAccount(Account* acc){
+        accounts.push_back(acc);
+    }
 };
 
+
+
+
+
+
+
+
+class Bank{
+public:
+    vector<Client> clients;
+    vector<Account*> accounts;
+
+    void addClient(Client c){
+        clients.push_back(c);
+    }
+
+    void addAccount(Account* a){
+        accounts.push_back(a);
+    }
+};
 
 int main(){
 //test deposit
@@ -205,13 +246,35 @@ int main(){
 // Transaction t2(50, Withdraw);
 // t2.print();
 
-SavingsAccount s;
+// test7 transaction
+// SavingsAccount s;
 
-s.deposit(100);
-s.withdraw(30);
-s.deposit(50);
+// s.deposit(100);
+// s.withdraw(30);
+// s.deposit(50);
 
-s.printHistory();
+// s.printHistory();
+
+    Bank bank;
+
+    Client c1("Ivan", "ivan@mail.com");
+
+    SavingsAccount* s1 = new SavingsAccount("ACC1", &c1);
+    CheckingAccount* s2 = new CheckingAccount("ACC2", &c1);
+
+    c1.addAccount(s1);
+    c1.addAccount(s2);
+
+    bank.addClient(c1);
+    bank.addAccount(s1);
+    bank.addAccount(s2);
+
+    s1->deposit(100);
+    s1->withdraw(30);
+
+    s1->printHistory();
+
+
 
     return 0;
 }
