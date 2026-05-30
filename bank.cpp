@@ -1,5 +1,7 @@
 #include<iostream>
 using namespace std;
+
+int id_counter=0;
 class Account{
 protected:
     double balance=0;
@@ -39,10 +41,13 @@ private:
 
 public:
 
-void applyInterest(){
-    balance = balance + (balance*interestRate);
-}
+    void applyInterest(){
+        balance = balance + (balance*interestRate);
+    }
 
+    void printType() override{
+        cout<<"Savings\n";
+    }
 };
 
 class CheckingAccount : public Account{
@@ -56,6 +61,33 @@ public:
         return false;
     }
 
+    void printType() override{
+        cout<<"Checking\n";
+    }
+
+
+
+};
+
+class Client{
+private:
+    int id;
+    string name;
+    string email;
+public:
+    Client():id(id_counter),name(""),email("")
+    {id_counter++;}
+
+    Client(string name,string email):id(id_counter),name(name),email(email)
+    {id_counter++;}
+
+    string get_name(){
+        return name;
+    }
+
+    string get_email(){
+        return email;
+    }
 };
 
 int main(){
@@ -92,9 +124,9 @@ int main(){
 // cout << c1.get_balance() << endl;
 // cout << s1.get_balance() << endl;
 
-
-
-
+Client c1("name","email");
+cout<<c1.get_email()<<endl;
+cout<<c1.get_name()<<endl;
 
 
 
