@@ -147,8 +147,6 @@ public:
 
 };
 
-
-
 class Client{
 private:
     int id;
@@ -178,13 +176,6 @@ public:
         accounts.push_back(acc);
     }
 };
-
-
-
-
-
-
-
 
 class Bank{
 public:
